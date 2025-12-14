@@ -1,25 +1,29 @@
-# Prerequisites
-#
-- JDK 11 
-- Maven 3 
-- MySQL 8
+# vProfile - Dockerized Microservices Setup
 
-# Technologies 
-- Spring MVC
-- Spring Security
-- Spring Data JPA
-- Maven
-- JSP
-- Tomcat
-- MySQL
-- Memcached
-- Rabbitmq
-- ElasticSearch
-# Database
-Here,we used Mysql DB 
-sql dump file:
-- /src/main/resources/db_backup.sql
-- db_backup.sql file is a mysql dump file.we have to import this dump to mysql db server
-- > mysql -u <user_name> -p accounts < db_backup.sql
+This repository contains a fully containerized version of the vProfile application.
+
+## 🔧 Services Included
+- **vprodb** → MySQL 8 (initialized using db_backup.sql)
+- **vprocache01** → Memcached
+- **vpromq01** → RabbitMQ (default user/pass: guest/guest)
+- **vproapp** → Tomcat app server (WAR deployed from multi-stage build)
+- **vproweb** → Nginx reverse proxy routing to vproapp
+
+## 🚀 How to Run
+docker compose build
+docker compose up -d
 
 
+## 🌐 Endpoints
+
+App:
+- **Frontend (Nginx):** http://localhost  
+- **Backend App:** http://localhost:8080  
+- **RabbitMQ UI:** http://localhost:15672  
+- **Memcached:** port 11211  
+- **MySQL:** port 3306  
+
+## 📦 Docker Hub Images
+- `nitishhh/vprofileapp`
+- `nitishhh/vprofiledb`
+- `nitishhh/vprofileweb`
