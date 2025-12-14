@@ -11,6 +11,7 @@ This repository contains a fully containerized version of the vProfile applicati
 
 ## 🚀 How to Run
 docker compose build
+
 docker compose up -d
 
 
@@ -19,7 +20,7 @@ docker compose up -d
 App:
 - **Frontend (Nginx):** http://localhost  
 - **Backend App:** http://localhost:8080  
-- **RabbitMQ UI:** http://localhost:15672  
+- **RabbitMQ UI:** http://localhost:5672  
 - **Memcached:** port 11211  
 - **MySQL:** port 3306  
 
