@@ -1,0 +1,88 @@
+services:
+   vprodb:
+      build:
+      #path of db
+         context: ./Docker-files/db
+      # docker accounts name/image name you have created for db
+      image: vprocontainers/vprofiledb 
+
+      #from application.properties from database
+      container_name: vprodb
+
+      ports: 
+      #host port/container port
+         - "3306:3306"
+
+      volumes:
+      # data will be stored in this path
+         - vprodata:/var/lib/mysql   
+
+      environment:
+      # from application.properties
+        - MYSQL_ROOT_PASSWORD=vprobpass
+
+
+   vprocache01:
+      #image name from dockerhub
+      image: memcached
+
+      #from application.properties from database
+      container_name: vprocache01
+
+      ports: 
+      #host port/container port
+         - "11211:11211"
+
+
+   vpromq01:
+      #image name from dockerhub
+      image: rabbitmq
+
+      ports: 
+      #host port/container port
+         - "5672:5672"
+
+      environment:
+      # from application.properties
+         - RABBITMQ_DEFAULT_USER=guest
+         - RABBITMQ_DEFAULT_PASS=guest
+         
+         
+   vproapp:
+      build:
+      #path of app
+         context: ./Docker-files/app
+      # docker accounts name/image name you have created for db
+      image: vprocontainers/vprofileapp
+
+
+      #from application.properties from database
+      container_name: vproapp
+
+      ports: 
+      #host port/container port
+         - "8080:8080"
+
+      volumes:
+      # data will be stored in this path
+         - vproappdata:/usr/local/tomcat/webapps  
+
+
+   vproweb:
+      build:
+      #path of app
+         context: ./Docker-files/web
+      # docker accounts name/image name you have created for db
+      image: vprocontainers/vprofileweb
+
+      #from application.properties from database
+      container_name: vproweb
+
+      ports: 
+      #host port/container port
+         - "80:80"
+
+
+volumes:
+   vprodata: {}
+   vproappdata: {}
